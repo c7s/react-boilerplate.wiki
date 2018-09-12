@@ -1,5 +1,7 @@
 ## Настройка инструментов
 
+Проект мультиплатформенный (_должен_ работать на Windows, Linux и MacOS без костылей вроде Ubuntu for Windows).
+
 Надо использовать WebStorm или Visual Studio Code. Нужно [отключить safe write в IDE](https://webpack.js.org/guides/development/#adjusting-your-text-editor).
 
 В браузере должны быть установлены [react-devtools](https://github.com/facebook/react-devtools), [redux-devtools-extension](https://github.com/zalmoxisus/redux-devtools-extension), [apollo-client-devtools](https://github.com/apollographql/apollo-client-devtools).
