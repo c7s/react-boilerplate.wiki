@@ -1,1 +1,6 @@
-Welcome to the react-boilerplate wiki!
+Бойлерплейт состоит из трех отдельных проектов:
+* Backend - чистый бэкенд. Им занимаются бэкенд-разработчики.
+* Frontend Server - сервер для отдачи статики, SSR, сессий и склеивания GraphQL-схем. Им занимаются бэкенд-разработчики.
+* Frontend - клиентская часть фронтенда, предоставляет Frontend Server статику и middleware для SSR.
+
+При сборке нужно сначала собрать Frontend, а затем Frontend Server. При этом Frontend скопируется в node_modules Frontend Server, т.е. деплоить нужно только его.
