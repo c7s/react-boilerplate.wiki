@@ -1,4 +1,4 @@
-* [[React Boilerplate]]
+* [[Home]]
 * [[Frontend]]
   * [[Иконки и картинки]]
   * [[Конфиги]]
