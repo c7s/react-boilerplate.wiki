@@ -1,0 +1,1 @@
+Должны быть установлены [react-devtools](https://github.com/facebook/react-devtools), [redux-devtools-extension](https://github.com/zalmoxisus/redux-devtools-extension), [apollo-client-devtools](https://github.com/apollographql/apollo-client-devtools).
