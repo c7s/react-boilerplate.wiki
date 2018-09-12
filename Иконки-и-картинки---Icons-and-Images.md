@@ -2,7 +2,8 @@
 
 Иконки ведут себя как обычные компоненты реакта:
 ```javascript
-import CameraIcon from '../../common/icons/CameraIcon'; // Дефолтный импорт, разрешен только для иконок и картинок!
+// Дефолтный импорт разрешен только для иконок и картинок!
+import CameraIcon from '../../common/icons/CameraIcon';
 import CrossIcon from '../../common/icons/CrossIcon';
 
 ...
@@ -19,7 +20,8 @@ import CrossIcon from '../../common/icons/CrossIcon';
 Картинки являются путями до них:
 ```javascript
 import styled from 'styled-components';
-import testImage from '../../common/images/testImage'; // Дефолтный импорт, разрешен только для иконок и картинок!
+// Дефолтный импорт разрешен только для иконок и картинок!
+import testImage from '../../common/images/testImage';
 
 const Test = styled.div`
     background-image: url("${testImage}"); // webpack заресолвит путь до картинки!
