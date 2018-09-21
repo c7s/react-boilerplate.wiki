@@ -4,6 +4,21 @@
 
 Использовать WebStorm или Visual Studio Code. Нужно [отключить safe write в IDE](https://webpack.js.org/guides/development/#adjusting-your-text-editor).
 
+### Настройка Webstorm
+
+* Плагины:
+  * IDE Settings Sync - синхронизация настроек, специфичных для пользователя;
+  * Styled Components;
+  * JS GraphQL;
+  * .ignore - поддержка .gitignore;
+  * Markdown Navigator;
+  * Jenkins Control Plugin - работа с Jenkins из IDE;
+  * PlantUML integration;
+* [Managing Tasks and Contexts](https://www.jetbrains.com/help/webstorm/managing-tasks-and-context.html):
+  * Переключение между задачами с сохранением контекста и созданием веток
+  * Изменение статуса задач
+  * Учет и загрузка времени
+
 В браузере должны быть установлены [react-devtools](https://github.com/facebook/react-devtools), [redux-devtools-extension](https://github.com/zalmoxisus/redux-devtools-extension), [apollo-client-devtools](https://github.com/apollographql/apollo-client-devtools).
 
 ### Почему именно эти IDE
