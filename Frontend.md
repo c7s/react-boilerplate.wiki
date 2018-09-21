@@ -4,6 +4,8 @@
 
 Использовать WebStorm или Visual Studio Code. Нужно [отключить safe write в IDE](https://webpack.js.org/guides/development/#adjusting-your-text-editor).
 
+В браузере должны быть установлены [react-devtools](https://github.com/facebook/react-devtools), [redux-devtools-extension](https://github.com/zalmoxisus/redux-devtools-extension), [apollo-client-devtools](https://github.com/apollographql/apollo-client-devtools).
+
 ### Настройка Webstorm
 
 * Плагины:
@@ -18,8 +20,6 @@
   * Переключение между задачами с сохранением контекста и созданием веток
   * Изменение статуса задач
   * Учет и загрузка времени
-
-В браузере должны быть установлены [react-devtools](https://github.com/facebook/react-devtools), [redux-devtools-extension](https://github.com/zalmoxisus/redux-devtools-extension), [apollo-client-devtools](https://github.com/apollographql/apollo-client-devtools).
 
 ### Почему именно эти IDE
 
