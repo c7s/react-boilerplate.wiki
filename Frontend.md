@@ -6,7 +6,7 @@
 
 В браузере должны быть установлены [react-devtools](https://github.com/facebook/react-devtools), [redux-devtools-extension](https://github.com/zalmoxisus/redux-devtools-extension), [apollo-client-devtools](https://github.com/apollographql/apollo-client-devtools).
 
-### Настройка Webstorm
+### Настройка WebStorm
 
 * Плагины:
   * IDE Settings Sync - синхронизация настроек, специфичных для пользователя;
