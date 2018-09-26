@@ -1,5 +1,4 @@
 * [[Home]]
-* [[Backend]]
 * [[Frontend Server]]
 * [[Frontend]]
   * [[Структура компонента приложения]]
