@@ -14,4 +14,4 @@
   * [[Сторонний CSS]]
   * [[Favicon]]
   * [[Cache Busting]]
-  * [[Code splitting]]
+  * [[Code Splitting]]
