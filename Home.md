@@ -1,6 +1,23 @@
+> **NB**: Необходимо установить хуки гита перед работой над проектами.
+
+> **NB**: Каждый package является отдельным проектом и должен открываться в отдельном окне IDE.
+
+> **NB**: "Подъем" общих зависимостей отсутствует. Каждый package следует рассматривать отдельно (указывать все зависимости проекта в его package.json).
+
+## Инструменты
+
+-   Yarn v1.9.4;
+-   Node v8.11.1 (with npm v5.6.0);
+-   Последний WebStorm или Visual Studio Code;
+
 ## Устройство репозитория
 
-Бойлерплейт состоит из двух отдельных проектов:
+Корневой проект нужен для высокоуровневых операций:
+-   версионирования;
+-   установки хуков гита;
+-   конфигурирования гита.
+
+Бойлерплейт состоит из двух отдельных проектов (packages):
 * Frontend Server - сервер для отдачи статики, SSR, сессий и склеивания GraphQL-схем. Им занимаются бэкенд-разработчики.
 * Frontend - клиентская часть фронтенда, предоставляет Frontend Server статику и middleware для SSR. Им занимаются фронтенд-разработчики. 
 
@@ -15,74 +32,55 @@
 * Frontend и Frontend Server должны четко соответствовать друг другу.
 * Так проще управлять ветками.
 
-> **NOTE**: It's mandatory to install git hooks before working on individual projects.
-
-> **NOTE**: Each package is individual project and must be opened in separate IDE window.
-
-> **NOTE**: There is no such thing as common dependencies hoist. Treat each package individually (list all dependencies in corresponding package.json).
-
-Root project for high-level operations:
-
--   bootstrapping new project;
--   versioning;
--   git hooks installation;
--   git configuration.
-
-## Prerequisites
-
--   Yarn v1.9.4;
--   Node v8.11.1 (with npm v5.6.0);
--   Latest WebStorm or Visual Studio Code;
-
-## Bootstrapping new project
+## Начало нового проекта
 
 TBD.
 
-## Versioning
+## Версионирование
 
-Use [`yarn lerna version`](https://github.com/lerna/lerna/tree/master/commands/version#readme). Simple `yarn lerna version minor` should be enough. Don't forget to install dependencies first: `yarn i`.
+Использовать [`yarn lerna version`](https://github.com/lerna/lerna/tree/master/commands/version#readme). Обычного `yarn lerna version minor` должно быть достаточно. Сначала нужно установить зависимости: `yarn i`.
 
-## Git hooks installation
+## Установка хуков гита
 
-Just run `yarn i`.
+Нужно просто выполнить `yarn i`.
 
-## Git configuration
+## Конфигурирование гита
 
-Use `yarn git:configure`. Don't forget to install dependencies first: `yarn i`.
+Использовать `yarn git:configure`. Сначала нужно установить зависимости: `yarn i`.
 
-## Yarn scripts
+## Скритпы Yarn
 
-### Package management
+### Управление пакетами
 
-> **NOTE**: It's mandatory to use `yarn i` instead of `yarn` or `yarn install`
+> **NB**: Необходимо использовать `yarn i` вместо `yarn` или `yarn install`
 
--   `yarn i`: install dependencies with frozen lockfile;
--   `yarn a`: shortcut for `yarn add -T -D`;
--   `yarn r`: shortcut for `yarn remove`.
+-   `yarn i`: сокращение для `yarn install --frozen-lockfile`;
+-   `yarn a`: сокращение для `yarn add -T -D`;
+-   `yarn r`: сокращение для `yarn remove`.
 
 ### Prettier
 
-> **NOTE**: Prettier reformats code before commit.
+> **NB**: Prettier форматирует код перед коммитом.
 
--   `prettier:all`: reformat all possible files with prettier.
+-   `prettier:all`: форматировать все, что возможно.
 
-### Linters
+### Линтеры
 
-> **NOTE**: Code is checked before commit.
+> **NB**: Код проверяется перед коммитом.
 
--   `lint:js`: run eslint;
+-   `lint:js`: eslint;
 
-### Git config
+### Конфигурирование гита
 
--   `yarn git:configure`: set global git config to conventional.
+-   `yarn git:configure`: установить глобальный конфиг в соответствии с соглашениями (интерактивно).
 
-### Git hooks (debug only)
+### Хуки гита (только для дебага)
 
-> **NOTE**: `pre-commit` yarn script should be defined in each package using `lint-staged`. All `pre-commit` scripts will be run via `husky` on actual commit.
+> **NB**: скрипт `pre-commit` должен быть определен в каждом проекте (package) и должен использовать `lint-staged`. Все скрипты `pre-commit` будут запущены с помощью `husky` перед коммитом.
 
--   `yarn prepare-commit-msg`: add task prefix to commit message, if necessary;
--   `yarn commit-msg`: validate commit message;
--   `yarn pre-commit`: linters, ts compiler errors, prettier, yarn.lock and package.json check;
--   `yarn post-commit`: hack to update repository in IDE.
+-   `yarn prepare-commit-msg`: добавить в сообщение коммита номер тикета, если необходимо;
+-   `yarn commit-msg`: валидировать сообщение коммита;
+-   `yarn pre-commit`: линтеры, ошибки типов, prettier, проверка соответствия yarn.lock и package.json, и т.п. (в рутовом и дочерних проектах);
+-   `yarn post-commit`: хак для корректного взаимодействия IDE с гитом.
 
 ### Назад | Наверх | Внутрь |  [[Далее|Frontend]]
