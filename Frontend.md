@@ -1,10 +1,20 @@
+## Инструменты
+
+-   Yarn v1.9.4;
+-   Node v8.11.1 (+ npm v5.6.0);
+-   Последний WebStorm или Visual Studio Code;
+
 ## Настройка инструментов
 
 Проект мультиплатформенный (_должен_ работать на Windows, Linux и MacOS без костылей вроде Ubuntu for Windows).
 
+Нужно установить хуки для гита.
+
+Нужно сконфигурировать гит.
+
 На Windows должны быть установлены [windows-build-tools](https://www.npmjs.com/package/windows-build-tools).
 
-Использовать WebStorm или Visual Studio Code. Нужно [отключить safe write в IDE](https://webpack.js.org/guides/development/#adjusting-your-text-editor).
+Нужно [отключить safe write в IDE](https://webpack.js.org/guides/development/#adjusting-your-text-editor).
 
 В браузере должны быть установлены [react-devtools](https://github.com/facebook/react-devtools), [redux-devtools-extension](https://github.com/zalmoxisus/redux-devtools-extension), [apollo-client-devtools](https://github.com/apollographql/apollo-client-devtools).
 
@@ -29,6 +39,61 @@
 > **NB**: Проект еще не настроен для VS Code
 
 * Они больше всего используются в компании, и проект уже настроен для них (так, в WebStorm уже будут включены линтеры и FileWatcher для `prettier`, а также настроена валидация сообщения коммита).
+
+## Конфигурация проекта
+
+Для запуска проекта нужно указать [`githubToken`](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/) с помощью `config/local.js`:
+
+```
+module.exports = {
+    api: {
+        githubToken: 'my-secret-token',
+    },
+};
+```
+
+## Скрипты Yarn
+
+### Управление пакетами
+
+> **NB**: Необходимо использовать `yarn i` вместо `yarn` или `yarn install`
+
+-   `yarn i`: сокращение для `yarn install --frozen-lockfile`;
+-   `yarn a`: сокращение для `yarn add -T -D`;
+-   `yarn r`: сокращение для `yarn remove`.
+
+### Разработка
+
+-   `yarn start`: установить зависимости, запустить watcher генерации типов apollo, запустить дев-сервер и открыть браузер.
+-   `yarn start:no-install`: пропустить установку зависимостей. Использовать, если node_modules не должны изменяться (например, при использовании `npm link`).
+-   `yarn analyze`: Проанализировать собранный для прода бандл.
+
+### Сборка
+
+-   `yarn build`: собрать frontend в `dist/`;
+-   `yarn build:final`: также удалить все дев-файлы (запускать перед сборкой frontend-server).
+
+### Генераторы
+
+> **NB**: Эти скрипты включены в скрипты разработки и сборки
+
+-   `generate:apollo`: сгенерировать все, связанное с apollo (схему, конфиг для JS GraphQL и типы). Принимает аргумент `--watch` (только для типов);
+-   `generate:apollo-types`: сгенерировать типы apollo. Принимает аргумент `--watch`.
+
+### Prettier
+
+> **NB**: Prettier обрабатывает код перед коммитом.
+
+-   `prettier:all`: форматировать все, что возможно.
+
+### Линтеры
+
+> **NB**: Код проверяется перед коммитом.
+
+-   `lint:js`: eslint;
+-   `lint:ts`: tslint и tsc (проверка типов);
+-   `lint:css`: stylelint.
+
 
 ## Процесс написания кода
 
