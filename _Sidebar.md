@@ -15,4 +15,4 @@
   * [[Favicon]]
   * [[Cache Busting]]
   * [[Code Splitting]]
-  * [[Обработка ошибок Apollo]]
+  * [[Обработка ошибок]]
