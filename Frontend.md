@@ -41,7 +41,7 @@
 > **NB**: Раздел не завершен.
 
 * Плагины:
-  * VSCode GraphQL
+  * GraphQL for VSCode
 
 ### Почему именно эти IDE
 
