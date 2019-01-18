@@ -41,7 +41,7 @@
 > **NB**: Раздел не завершен.
 
 * Плагины:
-  * GraphQL for VSCode
+  * [Graphql](https://marketplace.visualstudio.com/items?itemName=Prisma.vscode-graphql). Валидация и подсказки в `gql`-тегах все равно не работают, ждем развития плагина.
 
 ### Почему именно эти IDE
 
