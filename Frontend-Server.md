@@ -13,7 +13,7 @@
 > **NOTE**: It's mandatory to use `yarn i` instead of `yarn` or `yarn install`
 
 -   `yarn i`: install dependencies with frozen lockfile;
--   `yarn a`: shortcut for `yarn add -T -D`;
+-   `yarn a`: shortcut for `yarn add -E`;
 -   `yarn r`: shortcut for `yarn remove`.
 
 ### Development
