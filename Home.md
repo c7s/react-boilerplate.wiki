@@ -73,7 +73,7 @@
 > **NB**: Необходимо использовать `yarn i` вместо `yarn` или `yarn install`
 
 -   `yarn i`: сокращение для `yarn install --frozen-lockfile`;
--   `yarn a`: сокращение для `yarn add -T -D`;
+-   `yarn a`: сокращение для `yarn add -E -D`;
 -   `yarn r`: сокращение для `yarn remove`.
 
 ### Prettier
