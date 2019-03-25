@@ -39,7 +39,7 @@
 * В корневом проекте изменить название проекта в README.md.
 * Во всех package изменить префикс переменных окружения (REACT_BOILERPLATE).
 * В корневом проекте и всех package изменить название проекта в package.json.
-* В Frontend изменить APP_NAME и APP_SHORT_NAME в конфиге вебпака.
+* В Frontend изменить APP_NAME, APP_SHORT_NAME и APP_DESCRIPTION в конфиге вебпака.
 * В Frontend изменить fallback для REACT_BOILERPLATE_CANONICAL_ROBOTS_HOST или удалить его.
 * В Frontend сгенерировать файлы для favicon, заменить существующие файлы иконок и убедиться в правильности тегов в `InitialHelmet`. См. [[Favicon]].
 * Настроить сборку через Jenkins. [Готовый пример джоба для деплоя Frontend Server](http://jenkins.lan/view/React%20Boilerplate/job/deploy_react-boilerplate_frontend/).
