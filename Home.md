@@ -42,6 +42,7 @@
 * В Frontend изменить APP_NAME, APP_SHORT_NAME и APP_DESCRIPTION в конфиге вебпака.
 * В Frontend изменить fallback для REACT_BOILERPLATE_CANONICAL_ROBOTS_HOST или удалить его.
 * В Frontend сгенерировать файлы для favicon, заменить существующие файлы иконок и убедиться в правильности тегов в `InitialHelmet`. См. [[Favicon]].
+* Во всех package заменить `react-boilerplate` в конфигах nginx и supervisor, а также в файле `build.xml`.
 * Настроить сборку через Jenkins. [Готовый пример джоба для деплоя Frontend Server](http://jenkins.lan/view/React%20Boilerplate/job/deploy_react-boilerplate_frontend/).
     * Нужно прилинковать конфиги nginx
     * Могут быть проблемы с исполняемостью environment.sh
