@@ -51,12 +51,12 @@
 
 ## Конфигурация проекта
 
-Для запуска проекта нужно указать [`githubToken`](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/) с помощью `config/local.js`:
+Для работоспособности проекта нужно указать `graphqlEndpoint` с помощью `config/local.js`. Если бэкенд с нужной схемой недоступен, можно запустить собственный из `dev-backend` (отдельный проект в репозитории).
 
 ```
 module.exports = {
     api: {
-        githubToken: 'my-secret-token',
+        graphqlEndpoint: 'http://localhost:4000/',
     },
 };
 ```
