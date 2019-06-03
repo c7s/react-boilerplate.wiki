@@ -18,7 +18,7 @@
 
 Нужно [отключить safe write в IDE](https://webpack.js.org/guides/development/#adjusting-your-text-editor).
 
-В браузере должны быть установлены [react-devtools](https://github.com/facebook/react-devtools), [redux-devtools-extension](https://github.com/zalmoxisus/redux-devtools-extension), [apollo-client-devtools](https://github.com/apollographql/apollo-client-devtools).
+В браузере должны быть установлены [react-devtools](https://github.com/facebook/react-devtools), [apollo-client-devtools](https://github.com/apollographql/apollo-client-devtools).
 
 ### Настройка WebStorm
 
