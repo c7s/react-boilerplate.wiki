@@ -34,7 +34,9 @@ type EntityRelations {
 ```graphql
 type EntityQueryModule {
     one(id: ID!): Entity!
-    many(sort: EntitySort, pagination: PaginationParams, filter: BookFilter): EntityListModule!
+    many(sort: EntitySort,
+        pagination: PaginationParams,
+        filter: BookFilter): EntityListModule!
 }
 
 type EntityListModule {
@@ -101,7 +103,8 @@ type EntityFieldsFilter {
 type IdFilter {
     # Вернуть сущности, где id содержатся в списке
     list: [ID!]
-    # Можно добавить другие типы фильтрации (интервал, полное/частичное совпадение), исключение всех/одного фильтров
+    # Можно добавить другие типы фильтрации (интервал, полное/частичное совпадение),
+    # исключение всех/одного фильтров
     # Можно переносить значение во вложенный объект (через юнион)
     # и добавлять модификаторы фильтра (exclude, isUnion (aka or))
 }
