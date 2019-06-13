@@ -10,6 +10,23 @@ REFERENTIAL_INTEGRITY_CONSTRAINT_VIOLATION
 ```
 Это нужно для пробрасывания возможных ошибок на фронт.
 
+## Entity
+
+Любая сущность может состоять из собственных полей и отношений. Отношения выносятся в поле relations. Любая сущность, кроме глобальной, должна иметь id.
+
+```
+type Entity {
+    id: ID!
+    relations: EntityRelations!
+}
+
+type EntityRelations {
+    tag: Tag!
+}
+```
+
+При таком подходе к отношениям доступ к ним очевиден для программиста, и он может не запрашивать отношения, если они не нужны, таким образом уменьшая нагрузку на бэкенд.
+
 ## EntityQueryModule
 
 В корне Query для каждой сущности создается query `entity: EntityQueryModule!`.
@@ -26,36 +43,43 @@ type EntityListModule {
 }
 
 type Pagination {
+    # Общее число сущностей
     totalCount: Int!
+    # Число сущностей с учетом фильтров
     findCount: Int!
 }
 
 type EntitySort {
+    # Сортировка по собственным полям. Порядок в массиве определяет приоритет.
     fields: [EntityFieldSort!]
 }
 
 type EntityFieldSort {
-    type: SortType
+    # По умолчанию ASC
+    order: SortOrder
     field: EntitySortField!
 }
 
-enum SortType {
+enum SortOrder {
     ASC
     DESC
 }
 
+# Собственные поля сущности, по которым можно сортировать
 enum EntitySortField {
     id
-    # Other self fields
 }
 
 type PaginationParams {
+    # Сколько сущностей нужно пропустить, по умолчанию 0
     offset: Int
+    # Число сущностей на странице, по умолчанию - разумное значение
     limit: Int
-    # May be extended to contain cursor
+    # Можно добавить cursor
 }
 
 type EntityFilter {
+    # Фильтр по собственным полям
     fields: EntityFieldsFilter
 }
 
@@ -63,8 +87,11 @@ type EntityFieldsFilter {
     id: IdFilter
 }
 
+# Потенциально очень сложный тип. Расширять по мере необходимости и единообразно.
 type IdFilter {
+    # Вернуть сущности со значениями id из списка
     list: [ID!]
+    # Можно добавить одно значение, like-соответствие, флаг инвертирования, флаг объединения и т.п.
 }
 ```
 
