@@ -1,5 +1,6 @@
 * [[Home]]
 * [[Backend]]
+  * [Спецификация GraphQL схемы]
 * [[Frontend Server]]
 * [[Frontend]]
   * [[Структура компонента приложения]]
