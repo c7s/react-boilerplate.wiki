@@ -21,7 +21,7 @@ type Entity {
 }
 
 type EntityRelations {
-    tag: Tag!
+    otherEntity: OtherEntity!
 }
 ```
 
@@ -131,7 +131,7 @@ type EntityCreateData {
 
 type EntityCreateDataRelations {
     # Relation fields, usually required, i.e:
-    tag: IdentifiableEntity!
+    otherEntity: IdentifiableEntity!
 }
 ```
 
@@ -149,7 +149,7 @@ type EntityUpdateData {
 
 type EntityUpdateDataRelations {
     # Relation fields, usually optional, i.e:
-    tag: IdentifiableEntity
+    otherEntity: IdentifiableEntity
 }
 ```
 
