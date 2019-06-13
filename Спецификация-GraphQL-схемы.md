@@ -67,3 +67,70 @@ type IdFilter {
     list: [ID!]
 }
 ```
+
+## IdentifiableEntity
+
+Тип используется для указания связей при создании или обновлении.
+
+```
+type IdentifiableEntity {
+    id: ID!
+}
+```
+
+## EntityMutationModule
+
+В корне Mutation для каждой сущности создается mutation `entity: EntityMutationModule!`.
+
+```
+type EntityMutationModule {
+    create: EntityCreate!
+    update: EntityUpdate!
+    delete: EntityDelete!
+}
+```
+
+### Create
+
+```
+type EntityCreate {
+    one(data: EntityCreateData!): Entity!
+}
+
+type EntityCreateData {
+    # Self fields, usually required
+    relations: EntityCreateDataRelations!
+}
+
+type EntityCreateDataRelations {
+    # Relation fields, usually required, i.e:
+    tag: IdentifiableEntity!
+}
+```
+
+### Update
+
+```
+type EntityUpdate {
+    one(id: ID!, data: EntityUpdateData!): Entity!
+}
+
+type EntityUpdateData {
+    # Self fields, usually optional
+    relations: EntityUpdateDataRelations
+}
+
+type EntityUpdateDataRelations {
+    # Relation fields, usually optional, i.e:
+    tag: IdentifiableEntity
+}
+```
+
+### Delete
+
+```
+type EntityDelete {
+    one(id: ID!): Entity!
+    many(ids: [ID!]!): [Entity!]!
+}
+```
