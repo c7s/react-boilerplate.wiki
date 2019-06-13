@@ -14,7 +14,7 @@ enum ServerError {
 
 Любая сущность может состоять из собственных полей и отношений. Отношения выносятся в поле relations. Любая сущность, кроме глобальной, должна иметь id.
 
-```
+```graphql
 type Entity {
     id: ID!
     relations: EntityRelations!
@@ -31,7 +31,7 @@ type EntityRelations {
 
 В корне Query для каждой сущности создается query `entity: EntityQueryModule!`.
 
-```
+```graphql
 type EntityQueryModule {
     one(id: ID!): Entity!
     many(sort: EntitySort, pagination: PaginationParams, filter: BookFilter): EntityListModule!
@@ -99,7 +99,7 @@ type IdFilter {
 
 Тип используется для указания связей при создании или обновлении.
 
-```
+```graphql
 type IdentifiableEntity {
     id: ID!
 }
@@ -109,7 +109,7 @@ type IdentifiableEntity {
 
 В корне Mutation для каждой сущности создается mutation `entity: EntityMutationModule!`.
 
-```
+```graphql
 type EntityMutationModule {
     create: EntityCreate!
     update: EntityUpdate!
@@ -119,7 +119,7 @@ type EntityMutationModule {
 
 ### Create
 
-```
+```graphql
 type EntityCreate {
     one(data: EntityCreateData!): Entity!
 }
@@ -137,7 +137,7 @@ type EntityCreateDataRelations {
 
 ### Update
 
-```
+```graphql
 type EntityUpdate {
     one(id: ID!, data: EntityUpdateData!): Entity!
 }
@@ -155,7 +155,7 @@ type EntityUpdateDataRelations {
 
 ### Delete
 
-```
+```graphql
 type EntityDelete {
     one(id: ID!): Entity!
     many(ids: [ID!]!): [Entity!]!
