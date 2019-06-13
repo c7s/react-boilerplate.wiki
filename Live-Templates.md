@@ -19,9 +19,9 @@ export { $COMPONENT_NAME$Template, Props };
 ${({}: $END$) => ()}
 ```
 
-* expt (export from template)
+* expс (export component)
 ```
-export {$COMPONENT_NAME$Template as $COMPONENT_NAME$, Props as $COMPONENT_NAME$Props} from './$COMPONENT_NAME$Template'
+export {$COMPONENT_NAME$, Props as $COMPONENT_NAME$Props} from './$COMPONENT_NAME$'
 ```
 
 * mwm (${mediaWidth.m})
