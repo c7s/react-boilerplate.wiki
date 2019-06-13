@@ -52,6 +52,11 @@ type Pagination {
 type EntitySort {
     # Сортировка по собственным полям. Порядок в массиве определяет приоритет.
     fields: [EntityFieldSort!]
+    relations: EntityRelationsSort
+}
+
+type EntityRelationsSort {
+    otherEntity: [OtherEntitySort!]
 }
 
 type EntityFieldSort {
@@ -81,6 +86,11 @@ type PaginationParams {
 type EntityFilter {
     # Фильтр по собственным полям
     fields: EntityFieldsFilter
+    relations: EntityRelationsFilter
+}
+
+type EntityRelationsFilter {
+    otherEntity: OtherEntityFilter
 }
 
 type EntityFieldsFilter {
