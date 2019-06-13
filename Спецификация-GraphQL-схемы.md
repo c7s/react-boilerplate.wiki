@@ -35,8 +35,9 @@ type EntityRelations {
 type EntityQueryModule {
     one(id: ID!): Entity!
     many(sort: EntitySort,
-        pagination: PaginationParams,
-        filter: BookFilter): EntityListModule!
+         pagination: PaginationParams,
+         filter: BookFilter
+    ): EntityListModule!
 }
 
 type EntityListModule {
