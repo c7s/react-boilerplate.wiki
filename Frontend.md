@@ -32,7 +32,7 @@
   * PlantUML integration;
 * [Managing Tasks and Contexts](https://www.jetbrains.com/help/webstorm/managing-tasks-and-context.html):
   * Переключение между задачами с сохранением контекста и созданием веток
-    * `assignee = currentUser() and status in (New, Reopened) or issueKey = ORG-512 or issueKey = ORG-9 or issueKey = ORG-358 order by priority`
+    * `assignee = currentUser() and status in (New, Reopened) or issueKey = ORG-564 or issueKey = ORG-9 or issueKey = ORG-358 order by priority`
   * Изменение статуса задач
   * Учет и загрузка времени
 
