@@ -5,46 +5,71 @@ REST должен использоваться только в случае кр
 Необходимо конвертировать известные ошибки сети в GraphQL-ошибки.
 
 ```typescript
+/** Number code, string code, like: [400, 'InvalidAuthDataError'] */
+type NetworkError = [number, string];
+
+interface ProcessableError {
+    statusCode?: number;
+    result: { code?: string; message?: string };
+}
+
 /** Converts given network errors to GraphQL errors */
-    private static getErrorConverterLink(networkErrorList: NetworkError[]) {
-        return new ApolloLink((operation, forward) => {
-            return new Observable<FetchResult>(observer => {
-                let sub: ZenObservable.Subscription;
+function getErrorConverterLink(networkErrorList: NetworkError[]) {
+    return new ApolloLink((operation, forward) => {
+        return new Observable<FetchResult>(observer => {
+            let sub: ZenObservable.Subscription;
 
-                try {
-                    sub = forward!(operation).subscribe({
-                        next(result) {
-                            observer.next(result);
-                        },
-                        error(networkError) {
-                            if (isNetworkErrorKnown(networkError, networkErrorList)) {
-                                const processableError = networkError as ProcessableError;
-                                observer.next({
-                                    errors: [
-                                        new GraphQLError(
-                                            processableError.result.message || 'Unknown network error',
-                                            undefined,
-                                            undefined,
-                                            undefined,
-                                            undefined,
-                                            networkError,
-                                            { code: processableError.result.code },
-                                        ),
-                                    ],
-                                });
-                            }
-                            observer.error(networkError);
-                        },
-                        complete: observer.complete.bind(observer),
-                    });
-                } catch (e) {
-                    observer.error(e);
-                }
+            try {
+                sub = forward!(operation).subscribe({
+                    next(result) {
+                        observer.next(result);
+                    },
+                    error(networkError) {
+                        if (isNetworkErrorKnown(networkError, networkErrorList)) {
+                            const processableError = networkError as ProcessableError;
+                            observer.next({
+                                errors: [
+                                    new GraphQLError(
+                                        processableError.result.message || 'Unknown network error',
+                                        undefined,
+                                        undefined,
+                                        undefined,
+                                        undefined,
+                                        networkError,
+                                        { code: processableError.result.code },
+                                    ),
+                                ],
+                            });
+                        }
+                        observer.error(networkError);
+                    },
+                    complete: observer.complete.bind(observer),
+                });
+            } catch (e) {
+                observer.error(e);
+            }
 
-                return () => {
-                    if (sub) sub.unsubscribe();
-                };
-            });
+            return () => {
+                if (sub) sub.unsubscribe();
+            };
         });
-    }
+    });
+}
+
+function isNetworkErrorKnown(networkError: Error | null, networkErrorList: NetworkError[]) {
+    return (
+        !networkError ||
+        (isProcessableError(networkError) &&
+            networkErrorList.find(ignoreError => {
+                const processableError = (networkError as unknown) as ProcessableError;
+                return (
+                    ignoreError[0] === processableError.statusCode && ignoreError[1] === processableError.result.code
+                );
+            }))
+    );
+}
+
+function isProcessableError<T>(error: T | null): error is T & ProcessableError {
+    return Boolean(error && (error as any).result);
+}
 ```
