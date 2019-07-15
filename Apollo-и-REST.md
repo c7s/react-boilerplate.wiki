@@ -6,6 +6,10 @@ REST должен использоваться только в случае кр
 * Ошибка сети прерывает `getDataFromTree()` даже при `fetchPolicy: 'all'`
 * Ошибка сети в `<Query>` родительского компонента приводит к игнорированию `<Query>` дочернего компонента (при SSR)
 
+## 404
+
+[apollo-link-rest](https://github.com/apollographql/apollo-link-rest) обрабатывает 404 ошибки [специальным образом](https://github.com/apollographql/apollo-link-rest/pull/142).
+
 ## Пример конвертации ошибок
 
 ```typescript
