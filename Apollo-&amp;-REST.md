@@ -4,7 +4,7 @@ REST должен использоваться только в случае кр
 
 Необходимо конвертировать известные ошибки сети в GraphQL-ошибки.
 
-```
+```typescript
 /** Converts given network errors to GraphQL errors */
     private static getErrorConverterLink(networkErrorList: NetworkError[]) {
         return new ApolloLink((operation, forward) => {
